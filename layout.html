@@ -47,6 +47,8 @@ button:hover,button:focus-visible{color:white;text-shadow:0 0 12px #fffa;text-de
  #poster svg{top:33%}
  #replay{top:66%;font-size:min(2.1vw,5.5vh)}
 }
+#version{position:absolute;top:2.6%;left:2.2%;font:clamp(10px,1vw,14px) Georgia,serif;letter-spacing:.09em;opacity:.64}
+#replay[aria-label^="Rejouer"]+#version{display:none}
 </style>
 <img hidden id="suit" src="data:image/png;base64,SUIT"><img hidden id="gallery" src="data:image/png;base64,GALLERY"><img hidden id="face" src="data:image/png;base64,FACE">
 <footer hidden inert aria-live="polite"><span id="line"></span><div id="answers"><button id="first">Very well.</button><button id="second">After you, Monsieur.</button></div><button id="take" hidden></button></footer>
@@ -56,7 +58,7 @@ button:hover,button:focus-visible{color:white;text-shadow:0 0 12px #fffa;text-de
 <text x="91" y="273" font-size="159" textLength="696" lengthAdjust="spacingAndGlyphs">ENCORE</text>
 <text x="91" y="416" font-size="145" textLength="696" lengthAdjust="spacingAndGlyphs">UNE FOIS</text>
 </svg>
-<button id="replay" lang="fr" aria-label="Commencer — Begin">Commencer</button></section><button id="again" hidden title="Play again">Encore une fois</button></div>
+<button id="replay" lang="fr" aria-label="Commencer — Begin">Commencer</button><small id="version">vGAME_VERSION</small></section><button id="again" hidden title="Play again">Encore une fois</button></div>
 <script type="application/octet-stream" id="organ">ORGAN</script><script>BUNDLE</script>
 
 

@@ -1,0 +1,48 @@
+name: Publish Encore une fois
+on:
+  push:
+    branches: [younes/encore-une-fois]
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Restore a release tag (e.g. v1.0.0), or leave blank for the selected branch
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.release && format('refs/tags/{0}', inputs.release) || github.sha }}
+          persist-credentials: false
+      - name: Check Nim and the offline release
+        run: |
+          node test.mjs
+          node verify-site.cjs
+          mkdir site
+          cp index.html THREE-LICENSE.txt site/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4

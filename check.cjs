@@ -1,7 +1,7 @@
 const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
 ;(async()=>{
  const {move,initial}=await import('./nim.mjs')
- const b=await chromium.launch({channel:'msedge',args:['--enable-unsafe-swiftshader']})
+ const b=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge',args:['--enable-unsafe-swiftshader']})
  try{
  const p=await b.newPage({viewport:{width:1000,height:640}})
  const errors=[]
@@ -23,12 +23,15 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
    }
   }
  })
- await p.goto(require('url').pathToFileURL(require('path').resolve('index.html')).href)
+ await p.goto(process.env.GAME_URL||require('url').pathToFileURL(require('path').resolve('index.html')).href)
  const wait=phase=>p.waitForSelector('canvas[data-phase="'+phase+'"]',{timeout:19000})
  const shot=name=>p.screenshot({path:name+'.jpg'})
  await wait('title')
  assert.equal(await p.innerText('#replay'),'Commencer')
  assert.equal(await p.locator('footer').isVisible(),false)
+ assert.equal(await p.innerText('#version'),'v'+require('./package.json').version)
+ assert(await p.locator('#version').isVisible())
+ assert(await p.evaluate(()=>Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)))
  await shot('title')
  await p.click('#replay')
  await wait('opening')
@@ -57,6 +60,7 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
   await wait(human?'draw':'silence')
   console.log('closing',human)
   await p.waitForTimeout(human?5570:4850)
+  assert(!(await p.locator('#version').isVisible()))
   await shot(human?'draw':'gaze')
   await p.waitForTimeout(human?1400:4200)
   console.log('curtain',await p.locator('#black').evaluate(e=>e.style.opacity))
