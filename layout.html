@@ -1,0 +1,62 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encore une fois</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNSIgZmlsbD0id2hpdGUiLz48cGF0aCBmaWxsPSJibGFjayIgZD0iTTUgMzJRNiAyOCAxNSAyNkwxNiAyM0wxMCAyM1E4IDIzIDggMjBMOCAxOEw0IDE3TDggMTFMOCA4UTQgNiA2IDJROSA0IDE0IDJDMjcgLTIgMzAgMTEgMjQgMTdMMjMgMjJMMzIgMjlWMzJaIi8+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik04IDEwTDE2IDExTDEwIDEzWiBNOSAxOEwxNCAxOUw5IDIwWiBNMTQgMjRMMjMgMjBMMTkgMjlaIi8+PC9zdmc+">
+<style>
+body{margin:0;background:black;color:#f3f3f3;overflow:hidden;font:17px Georgia,serif}
+canvas,footer,body:after,body:before,#black{position:absolute;inset:0}
+canvas{touch-action:none}
+body:after,body:before{content:"";pointer-events:none;z-index:1}
+body:after{background:radial-gradient(ellipse at 50% 44%,transparent 32%,#0008 87%,#000b),linear-gradient(transparent 78%,#030303 100%)}
+body:before{background:var(--grain);opacity:.052;mix-blend-mode:soft-light;animation:grain .54s steps(13) infinite}
+@keyframes grain{to{background-position:227px 389px}}
+footer{top:auto;bottom:2.2vh;z-index:2;text-shadow:0 1px 5px #000;text-align:center;pointer-events:none}
+footer.open{bottom:0;padding:9vh 0 4vh;background:linear-gradient(transparent,#030303e8 43%,#030303 96%)}
+#line{display:block;font:italic clamp(19px,3vh,28px) Georgia;margin-bottom:1.2vh}
+button{pointer-events:auto;background:transparent;border:0;color:#ddd;font:clamp(15px,2.35vh,21px) Georgia;cursor:pointer;padding:12px 1.7vw;text-shadow:inherit}
+button:hover,button:focus-visible{color:white;text-shadow:0 0 12px #fffa;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+#answers button+button:before{content:"·";position:relative;left:-1.7vw;color:#777}
+#take{font-size:14px;letter-spacing:.2em}
+#black{background:black;z-index:3;pointer-events:none;opacity:1;display:grid;place-items:center}
+#again{font:italic clamp(26px,4.7vh,54px) Georgia;letter-spacing:.045em;animation:appear 2s ease both;padding:32px}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+
+#poster{position:absolute;inset:0;overflow:hidden;--axis:26.2%;--size:min(100vw,215vh);filter:grayscale(1);container-type:inline-size;color:#191817}
+#poster img,#poster svg{position:absolute;inset:0;width:100%;height:100%}
+#poster img{object-fit:cover;object-position:52% 40%}
+#poster svg{inset:auto;left:var(--axis);top:31%;width:var(--size);height:auto;transform:translate(-26.25%,-31%);mix-blend-mode:multiply;fill:currentColor;font-family:"Times New Roman",serif;font-weight:bold;letter-spacing:-7px}
+#replay{position:absolute;left:var(--axis);top:61%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:1.25cqw;min-height:44px;color:inherit;font:italic clamp(15px,2.1cqw,45px) Georgia,serif;letter-spacing:.045em;text-shadow:none;text-decoration:none}
+#replay:before,#replay:after{content:"";height:1px;width:3.6cqw;background:currentColor;transition:width .55s}
+#replay:hover:before,#replay:hover:after,#replay:focus-visible:before,#replay:focus-visible:after{width:5.4cqw}
+@media(max-aspect-ratio:6/5){
+ #poster{--size:105vw;--axis:27%}
+ #poster svg{top:25%}
+ #replay{top:48%}
+}
+@media(max-aspect-ratio:3/4){
+ #poster{--size:101vw;--axis:25%}
+ #poster img{object-position:58% center}
+ #poster svg{top:22%}
+ #replay{top:39%}
+}
+@media(max-aspect-ratio:1/2){
+ #poster img{object-position:59% center}
+ #poster svg{top:26%}
+ #replay{top:41%}
+}
+@media(min-aspect-ratio:5/2){
+ #poster svg{top:33%}
+ #replay{top:66%;font-size:min(2.1vw,5.5vh)}
+}
+</style>
+<img hidden id="suit" src="data:image/png;base64,SUIT"><img hidden id="gallery" src="data:image/png;base64,GALLERY"><img hidden id="face" src="data:image/png;base64,FACE">
+<footer hidden inert aria-live="polite"><span id="line"></span><div id="answers"><button id="first">Very well.</button><button id="second">After you, Monsieur.</button></div><button id="take" hidden></button></footer>
+<div id="black"><section id="poster" aria-label="Encore une fois">
+<img src="data:image/png;base64,POSTER_ART" alt="">
+<svg viewBox="0 0 1672 941" aria-hidden="true">
+<text x="91" y="273" font-size="159" textLength="696" lengthAdjust="spacingAndGlyphs">ENCORE</text>
+<text x="91" y="416" font-size="145" textLength="696" lengthAdjust="spacingAndGlyphs">UNE FOIS</text>
+</svg>
+<button id="replay" lang="fr" aria-label="Commencer — Begin">Commencer</button></section><button id="again" hidden title="Play again">Encore une fois</button></div>
+<script type="application/octet-stream" id="organ">ORGAN</script><script>BUNDLE</script>
+
+

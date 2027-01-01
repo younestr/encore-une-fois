@@ -1,0 +1,35 @@
+# Dependencies and local tooling
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+*.token
+
+# Browser test captures and one-off camera checks
+/*.jpg
+/inspect.cjs
+/wide.cjs
+/test-results/
+/playwright-report/
+
+# Unused prototype and original recording intermediates
+/salon.png
+/music-*.dat
+/music-*.wav
